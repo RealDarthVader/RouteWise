@@ -21,6 +21,7 @@ from backend import history
 with TestClient(app) as client:
     assert history.engine is None
     assert client.get('/thapar/api/graph').json()['hosted']
+    assert client.get('/thapar/api/graph').json()['browser_history']
     for path in ['/', '/src/main.js', '/src/style.css', '/api/health']:
         assert client.get(path).status_code == 200
     for path in ['/src/thapar.png', '/smoke.html', '/dist/src/thapar.png']:

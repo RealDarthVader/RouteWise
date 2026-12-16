@@ -16,10 +16,11 @@ flowchart LR
     Planner -->|Pairwise routes| Search
     Search --> Graph["In-memory adjacency list"]
     Data["Campus road data · JSON"] -->|Load at startup| Graph
-    API <-->|SQLAlchemy| DB[("SQLite locally / PostgreSQL on Vercel")]
+    UI <-->|Live demo| Browser[(Browser storage)]
+    API <-->|SQLAlchemy| DB[("SQLite or optional PostgreSQL")]
 ```
 
-The browser handles map interaction and displays results. FastAPI serves the frontend, validates requests and runs the routing algorithms. SQLite stores local trips. Hosted history requires a Neon PostgreSQL connection. Route planning and CSV export work independently of the database.
+The browser handles map interaction and displays results. FastAPI serves the frontend, validates requests and runs the routing algorithms. SQLite stores local trips. The live demo stores trips in your browser, with no database account required. Route planning and CSV export work independently of the database.
 
 When you select **Optimize route**, the backend takes three steps.
 
@@ -173,4 +174,4 @@ Run `python -m backend.scripts.benchmark` to regenerate the benchmark report and
 
 ## Scope and limitations
 
-RouteWise models one vehicle and up to ten distinct deliveries. Moving time assumes constant speed and excludes traffic, parking and unloading. Local SQLite history is shared by anyone using the same server. Hosted history is linked to a browser cookie. The campus map is intended for routing experiments. See [limitations](docs/LIMITATIONS.md) for details on graph coverage, access and scaling.
+RouteWise models one vehicle and up to ten distinct deliveries. Moving time assumes constant speed and excludes traffic, parking and unloading. Local SQLite history is shared by anyone using the same server. The live demo stores up to 50 trips per map in the current browser profile. Clearing site data deletes them. The campus map is intended for routing experiments. See [limitations](docs/LIMITATIONS.md) for details on graph coverage, access and scaling.

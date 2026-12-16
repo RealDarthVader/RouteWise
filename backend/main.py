@@ -1,3 +1,4 @@
+import os
 from contextlib import asynccontextmanager
 from pathlib import Path
 
@@ -50,7 +51,13 @@ def network_api(graph, data):
 
     @api.get("/api/graph")
     def network():
-        return {**data, "hosted": True} if history.hosted else data
+        if history.hosted:
+            return {
+                **data,
+                "hosted": True,
+                "browser_history": not bool(os.getenv("DATABASE_URL")),
+            }
+        return data
 
     @api.get("/api/locations")
     @api.get("/api/locations/search")

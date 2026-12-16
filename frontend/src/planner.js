@@ -4,6 +4,35 @@ import { roadMap } from "./map.js"
 export const blank=()=>({start:"",stops:[],algorithm:"dijkstra",optimization:"nearest_neighbor_2opt",return_to_start:false,average_speed_kmph:20,blocked_edges:[]})
 export const trip={input:blank(),result:null,previous:null,name:"Campus delivery"}
 
+// Store only the inputs and a short summary. Reopening validates the plan again.
+export function browserHistory(storage, datasetId) {
+  const key = "routewise:v1:" + datasetId
+  const list = () => JSON.parse(storage.getItem(key) || "[]")
+  const write = rows => storage.setItem(key, JSON.stringify(rows))
+  return {
+    list,
+    save(body, result) {
+      const route_name = body.route_name.trim()
+      if (!route_name) throw Error("Enter a route name before saving.")
+      const rows = list()
+      if (rows.length >= 50) throw Error("Delete a saved trip first. This browser holds 50 per map.")
+      const summary = {
+        algorithm: result.algorithm,
+        stop_count: result.stop_count,
+        final: { distance_m: result.final.distance_m }
+      }
+      const row = {
+        id: crypto.randomUUID(), created_at: new Date().toISOString(),
+        route_name, dataset_id: datasetId, request: body.request, result: summary
+      }
+      write([row, ...rows])
+    },
+    remove(id) {
+      write(list().filter(row => row.id !== id))
+    }
+  }
+}
+
 export function planner(g){
   const s=trip.input
   let closing=false,revision=0
@@ -95,7 +124,13 @@ export function planner(g){
       const button=e.target
       button.disabled=true
       try{
-        await api(id==="save"?"history":"history/export",{route_name:trip.name,request:s,dataset_id:g.id})
+        const body={route_name:trip.name,request:s,dataset_id:g.id}
+        if(id==="save" && g.browser_history){
+          browserHistory(localStorage,g.id).save(body,r)
+          message("Saved in this browser only.")
+          return
+        }
+        await api(id==="save"?"history":"history/export",body)
         message(id==="save"?"Route saved in history.":"CSV exported.")
       }finally{button.disabled=false}
     }
@@ -137,26 +172,38 @@ export async function history(g,go){
   panel.innerHTML="<h1>Route history</h1><p>Loading…</p>"
   let rows
   try {
-    rows=await api("history")
+    rows=g.browser_history ? browserHistory(localStorage,g.id).list() : await api("history")
   } catch(error) {
     if(panel.querySelector("h1")?.textContent.includes("history"))
       panel.innerHTML="<h1>Route history</h1><p>"+esc(error.message)+"</p>"
     return
   }
   if(!panel.querySelector("h1")?.textContent.includes("history"))return
-  panel.innerHTML="<h1>Route history</h1>"+(g.hosted?"<p>Your 50 most recent routes are linked to this browser. Clearing cookies removes access.</p>":"")+"<div class='stack'>"+(rows.map(r=>`<section class="card spread">
-  <div><h2>${esc(r.route_name)}</h2><small>${new Date(r.created_at).toLocaleString()} · ${r.result.stop_count} stops · ${metres(r.result.final.distance_m)} · ${r.result.algorithm}</small></div>
-  <div class="row"><button data-open="${r.id}" ${r.dataset_id===g.id?"":"disabled"}>${r.dataset_id===g.id?"Open route":"Different network"}</button><button data-export="${r.id}">Export CSV</button><button data-delete="${r.id}">Delete</button></div></section>`).join("")||"<p>No saved routes yet. Calculate and save a trip in the planner.</p>")+"</div>"
+  const note=g.browser_history
+    ? "Saved only in this browser for this map. Clearing site data removes these trips."
+    : g.hosted ? "Your 50 most recent routes are linked to this browser. Clearing cookies removes access." : ""
+  panel.innerHTML="<h1>Route history</h1><p>"+note+"</p>"+"<div class='stack'>"+(rows.map(r=>`<section class="card spread">
+  <div><h2>${esc(r.route_name)}</h2><small>${new Date(r.created_at).toLocaleString()} · ${esc(r.result.stop_count)} stops · ${metres(r.result.final.distance_m)} · ${esc(r.result.algorithm)}</small></div>
+  <div class="row"><button data-open="${esc(r.id)}" ${r.dataset_id===g.id?"":"disabled"}>${r.dataset_id===g.id?"Open route":"Different network"}</button><button data-export="${esc(r.id)}">Export CSV</button><button data-delete="${esc(r.id)}">Delete</button></div></section>`).join("")||"<p>No saved routes yet. Calculate and save a trip in the planner.</p>")+"</div>"
   panel.querySelector(".stack").onclick=async e=>{
     const d=e.target.dataset
+    const row=rows.find(r=>String(r.id)===(d.open||d.export||d.delete))
+    if(!row)return
     if(d.open){
-      const row=rows.find(r=>r.id===Number(d.open))
-      Object.assign(trip,{input:row.request,result:row.result,name:row.route_name,previous:null})
+      const result=g.browser_history ? await api("routes/optimize",row.request) : row.result
+      if(!e.target.isConnected)return
+      Object.assign(trip,{input:row.request,result,name:row.route_name,previous:null})
       go(0)
     }
-    if(d.export)await api("history/"+d.export+"/export")
+    if(d.export){
+      if(g.browser_history){
+        const {route_name,request,dataset_id}=row
+        await api("history/export",{route_name,request,dataset_id})
+      }else await api("history/"+d.export+"/export")
+    }
     if(d.delete&&confirm("Delete this saved route?")){
-      await api("history/"+d.delete,undefined,"DELETE")
+      if(g.browser_history)browserHistory(localStorage,g.id).remove(row.id)
+      else await api("history/"+d.delete,undefined,"DELETE")
       if(e.target.isConnected)history(g,go)
     }
   }
