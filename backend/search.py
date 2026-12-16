@@ -70,3 +70,16 @@ def weighted(graph, start, end, blocked, trace, estimate):
 
 def dijkstra(graph, start, destination, blocked_edges=frozenset(), trace=False):
     return weighted(graph, start, destination, blocked_edges, trace, lambda _: 0)
+
+
+def a_star(graph, start, destination, blocked_edges=frozenset(), trace=False):
+    """Use a consistent straight-line bound only on verified networks."""
+
+    def estimate(v):
+        return (
+            graph.straight(graph.nodes[v], graph.nodes[destination])
+            if graph.safe
+            else 0
+        )
+
+    return weighted(graph, start, destination, blocked_edges, trace, estimate)

@@ -4,7 +4,7 @@
 - [x] 1 Adjacency list
 - [x] 2 Demo network and OSM importer
 - [x] 3 Dijkstra
-- [ ] 4 A-star
+- [x] 4 A-star
 - [ ] 5 Breadth-first search
 - [ ] 6 Delivery optimization
 - [ ] 7 Temporary closures

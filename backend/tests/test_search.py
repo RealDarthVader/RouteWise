@@ -18,3 +18,33 @@ def test_reference(seed):
         )
         assert answer["path"][0] == a and answer["path"][-1] == b
         assert len(set(answer["visited_order"])) == answer["nodes_visited"]
+
+
+from backend.search import a_star
+from backend.graph import RoadGraph, Node, Edge
+
+
+@pytest.mark.parametrize("seed", range(3))
+def test_astar(seed):
+    g = generate(seed=seed)
+    assert g.safe
+    for blocked in [set(), {"r0"}, set(g.edges)]:
+        for end in ["main_gate", "central_library", "south_gate"]:
+            assert a_star(g, "main_gate", end, blocked)["distance_m"] == pytest.approx(
+                dijkstra(g, "main_gate", end, blocked)["distance_m"]
+            )
+
+
+def test_geo():
+    g = RoadGraph(True)
+    assert g.straight(Node("a", "", 0, 0), Node("b", "", 1, 0)) == pytest.approx(
+        111195, abs=1
+    )
+
+
+def test_fallback():
+    g = RoadGraph()
+    g.add_node(Node("s", ""))
+    g.add_node(Node("t", "", 0, 1))
+    g.add_edge(Edge("r", "s", "t", 1))
+    assert not g.safe and a_star(g, "s", "t")["distance_m"] == 1
