@@ -16,7 +16,7 @@
 - [x] 13 Search playback
 - [x] 14 Integration and edge tests
 - [x] 15 Measured benchmarks
-- [ ] 16 Technical documentation
+- [x] 16 Technical documentation
 - [ ] 17 Interview preparation
 - [ ] 18 Seven-day learning guide
 - [ ] 19 Final QA and CI

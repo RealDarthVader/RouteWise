@@ -1,0 +1,9 @@
+# Scope and limitations
+
+- One vehicle, one start, one to ten distinct deliveries. A stop counts when scheduled. Passing its intersection earlier does not complete the delivery.
+- Distance is the objective. Estimated moving minutes equal metres × 0.06 / km/h. No live traffic, parking, unloading time, road safety advice or commercial navigation guarantees.
+- Nearest Neighbour can make a poor early choice. A 50-pass reversal search can settle at a local minimum. The original order remains eligible. Failure of every tested order does not prove impossibility on directed roads.
+- Campus is synthetic, with five dead ends. Clicks snap within 75 m. No addresses, buildings outside the graph, turn restrictions or lane-level routing. Imported data may be incomplete or have one-way traps. Overlapping roads can be hard to select. The drawing uses a local projection. See dataset notes for attribution.
+- Visualization is limited to 500 vertices. Its snapshots can consume quadratic space. Full directed pair searches, in-memory rendering and unpaginated JSON history target small networks.
+- Single-user SQLite, no accounts or access controls. Use loopback only. History persists until deleted. Dataset bytes identify versions, so even JSON formatting changes can disable reopening. CSV export still works.
+- Native browser controls and SVG replace React, Vite, Leaflet, Tailwind, Lucide and Recharts under the no-install constraint. Node's built-in test runner replaces Vitest. Optional OSMnx importing, clean installs on other systems and hosted CI remain unverified.
