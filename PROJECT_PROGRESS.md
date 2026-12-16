@@ -6,7 +6,7 @@
 - [x] 3 Dijkstra
 - [x] 4 A-star
 - [x] 5 Breadth-first search
-- [ ] 6 Delivery optimization
+- [x] 6 Delivery optimization
 - [ ] 7 Temporary closures
 - [ ] 8 Routing API
 - [ ] 9 SQLite history and CSV
