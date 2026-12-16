@@ -16,7 +16,8 @@ from backend.search import SEARCH
 
 @asynccontextmanager
 async def lifespan(app):
-    history.metadata.create_all(history.engine)
+    if not history.hosted:
+        history.metadata.create_all(history.engine)
     yield
 
 

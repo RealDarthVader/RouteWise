@@ -96,7 +96,7 @@ export function planner(g){
       button.disabled=true
       try{
         await api(id==="save"?"history":"history/export",{route_name:trip.name,request:s,dataset_id:g.id})
-        message(id==="save"?"Route saved in local history.":"CSV exported.")
+        message(id==="save"?"Route saved in history.":"CSV exported.")
       }finally{button.disabled=false}
     }
   }
@@ -135,7 +135,14 @@ export function planner(g){
 export async function history(g,go){
   const panel=$("view")
   panel.innerHTML="<h1>Route history</h1><p>Loading…</p>"
-  const rows=await api("history")
+  let rows
+  try {
+    rows=await api("history")
+  } catch(error) {
+    if(panel.querySelector("h1")?.textContent.includes("history"))
+      panel.innerHTML="<h1>Route history</h1><p>"+esc(error.message)+"</p>"
+    return
+  }
   if(!panel.querySelector("h1")?.textContent.includes("history"))return
   panel.innerHTML="<h1>Route history</h1><div class='stack'>"+(rows.map(r=>`<section class="card spread">
   <div><h2>${esc(r.route_name)}</h2><small>${new Date(r.created_at).toLocaleString()} · ${r.result.stop_count} stops · ${metres(r.result.final.distance_m)} · ${r.result.algorithm}</small></div>
