@@ -13,7 +13,7 @@ import { lab } from "./lab.js"
 let stop
 function go(i){
   stop?.()
-  if(i===1)stop=lab(graph)
+  if(i===1||i===2)stop=lab(graph,i===2)
   message()
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",+b.dataset.page===i))
   if(i===0)planner(graph)

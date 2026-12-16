@@ -93,3 +93,54 @@ function comparison(g,s,draw,answers,multi){
   })
   buttons[0].click()
 }
+
+function playback(g,s,draw,r,id){
+  const controls=$("controls")
+  controls.innerHTML=`<div class="row"><button id="play">Play</button><button id="pause">Pause</button><button id="step">Step</button><button id="restart">Reset</button></div>
+    <label>Animation speed<input type="range" id="speed" min="1" max="15" value="4"></label>
+    <p id="position"></p><b>${names[id]}</b>
+    <pre>${id==="bfs"?"pop queue head":"pop minimum "+(id==="astar"?"g + h":"g")}
+settle node
+if goal, reconstruct path
+for each open road
+  ${id==="bfs"?"enqueue if unseen":"relax if cheaper"}</pre>`
+  const palette={Unvisited:"#b4c2ce",Frontier:"#e7b900",Current:"#f97316",Visited:"#3478eb",Path:"#16a34a",Start:"#075e52",Destination:"#843ac3",Blocked:"#dc3434"}
+  $("key").innerHTML=Object.entries(palette).map(([label,c])=>`<span style="color:${c}">●</span> ${label} &nbsp;`).join("")
+  let index=0,playing=false,last=0
+  function show(){
+    const e=r.events[index-1]
+    const done=index===r.events.length
+    const frontier=e?e.frontier:[s.start]
+    const colors=Object.fromEntries(g.nodes.map(n=>[n.id,palette.Unvisited]))
+    for(const v of r.visited_order.slice(0,index))colors[v]=palette.Visited
+    for(const v of frontier)colors[v]=palette.Frontier
+    if(e)colors[e.node]=palette.Current
+    if(done)for(const v of r.path)colors[v]=palette.Path
+    colors[s.start]=palette.Start
+    colors[s.stops[0]]=palette.Destination
+    s.colors=colors
+    s.path=done?r.edge_ids:[]
+    draw()
+    $("position").textContent=(done?"Finished":playing?"Running":"Paused")+" · "+index+" / "+r.events.length
+    $("step").disabled=done
+    $("results").innerHTML=`<h2>${names[id]} · Search state</h2><div class="metrics">
+      ${Object.entries({"Current node":e?g.labels[e.node]:"—","Visited":index,"Current distance":metres(e?.distance),"Frontier":frontier.length,"Final distance":done?metres(r.distance_m):"Pending"}).map(([k,v])=>`<div><small>${k}</small><br><b>${esc(v)}</b></div>`).join("")}</div>
+      <p>${done&&!r.reachable?"Destination unreachable.":"Each step settles one node. Endpoint colours stay fixed."}</p>`
+  }
+  function advance(){
+    index=Math.min(index+1,r.events.length)
+    if(index===r.events.length)playing=false
+    show()
+  }
+  $("play").onclick=()=>{if(index===r.events.length)index=0;playing=true;advance()}
+  $("pause").onclick=()=>{playing=false;show()}
+  $("step").onclick=()=>{playing=false;advance()}
+  $("restart").onclick=()=>{index=0;playing=false;show()}
+  show()
+  return setInterval(()=>{
+    if(playing&&controls.isConnected&&performance.now()-last>=1000/+$("speed").value){
+      last=performance.now()
+      advance()
+    }
+  },50)
+}
