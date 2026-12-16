@@ -1,0 +1,22 @@
+# RouteWise
+
+- [x] 0 Project setup
+- [ ] 1 Adjacency list
+- [ ] 2 Demo network and OSM importer
+- [ ] 3 Dijkstra
+- [ ] 4 A-star
+- [ ] 5 Breadth-first search
+- [ ] 6 Delivery optimization
+- [ ] 7 Temporary closures
+- [ ] 8 Routing API
+- [ ] 9 SQLite history and CSV
+- [ ] 10 Responsive navigation
+- [ ] 11 Interactive planner
+- [ ] 12 Comparison charts
+- [ ] 13 Search playback
+- [ ] 14 Integration and edge tests
+- [ ] 15 Measured benchmarks
+- [ ] 16 Technical documentation
+- [ ] 17 Interview preparation
+- [ ] 18 Seven-day learning guide
+- [ ] 19 Final QA and CI

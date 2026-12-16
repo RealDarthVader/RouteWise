@@ -1,0 +1,10 @@
+{
+  "name": "routewise",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "build": "node build.js",
+    "dev": "python -m http.server 5173 --bind 127.0.0.1"
+  }
+}
