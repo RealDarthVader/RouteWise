@@ -17,13 +17,12 @@
 - [x] 14 Integration and edge tests
 - [x] 15 Measured benchmarks
 - [x] 16 Technical documentation
-- [x] 17 Interview preparation
-- [x] 18 Seven-day learning guide
 - [x] 19 Final QA and CI
-
 - [x] 20 Trace the Thapar diagram and calibrate the auditorium road
 - [x] 21 Integrate campus routing and interactive map selection
 - [x] 22 Document the two networks and verify campus routing
+- [x] 23 Rewrite the README around architecture and a verified delivery example
+- [x] 24 Keep repository documentation focused on the application
 
 Campus checks covered all 103 vertices from Main Entrance, detours, API comparisons, visualization events, history and CSV. Browser checks confirmed the 300 m route, the approximately 373 m detour and the original demo workflow. The campus measurements remain estimates.
 

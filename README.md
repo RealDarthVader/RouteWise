@@ -163,7 +163,7 @@ Run `python -m backend.scripts.benchmark` to regenerate the benchmark report and
 | [backend/scripts/](backend/scripts/) | Graph generation, optional OSM import and benchmarks |
 | [backend/tests/](backend/tests/) | Algorithm, API and database tests, including independent NetworkX checks |
 | [frontend/src/](frontend/src/) | JavaScript modules, CSS, interactive SVG map and campus artwork |
-| [docs/](docs/) | Design notes, [learning guide](docs/LEARNING_GUIDE.md) and [interview questions](docs/INTERVIEW_PREPARATION.md) |
+| [docs/](docs/) | Architecture, algorithms, API reference, request walkthrough, benchmarks and limitations |
 
 ## Scope and limitations
 

@@ -22,7 +22,7 @@ Use the repository root for all commands. Open browser developer tools on the Ne
 - **scripts/benchmark.py** runs searches and orders on seeded inputs, then writes raw records and the report. **frontend/build.js** checks syntax and copies static files. The backend serves the source directly, so checking the build alone cannot prove browser behaviour.
 - **backend/tests** separates graph, search, closures, ordering, HTTP and temporary database checks. **frontend/ui.test.js** covers rendering helpers. **frontend/smoke.html** exercises actual controls and the live API against a disposable history file.
 
-Try reading this expression in assemble before stepping through it.
+The `assemble` function skips the first node of each segment to avoid duplicating shared endpoints.
 
 ```python
 [order[0]] + [node for segment in segments for node in segment["path"][1:]]
