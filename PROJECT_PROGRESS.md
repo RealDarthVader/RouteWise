@@ -7,7 +7,7 @@
 - [x] 4 A-star
 - [x] 5 Breadth-first search
 - [x] 6 Delivery optimization
-- [ ] 7 Temporary closures
+- [x] 7 Temporary closures
 - [ ] 8 Routing API
 - [ ] 9 SQLite history and CSV
 - [ ] 10 Responsive navigation
