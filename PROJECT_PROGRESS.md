@@ -35,3 +35,5 @@ Campus checks covered all 103 vertices from Main Entrance, detours, API comparis
 
 - [x] 25 Add PostgreSQL support and isolate visitor history
 - [x] 26 Prepare Vercel entry point, public schematic and deployment guide
+- [x] 27 Deploy the root FastAPI application on Vercel
+- [x] 28 Verify the public auditorium route and link the deployment in the README

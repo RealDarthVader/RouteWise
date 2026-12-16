@@ -1,5 +1,7 @@
 # RouteWise — Smart Delivery Route Optimizer
 
+**[Open the live planner](https://route-wise-teal.vercel.app/)** · [API documentation](https://route-wise-teal.vercel.app/docs) · [Benchmarks](docs/BENCHMARKS.md)
+
 RouteWise plans a delivery run for one driver with up to ten stops. It finds the shortest path between stops, compares delivery orders, and shows the distance saved on an interactive map. The default network covers Thapar Institute of Engineering and Technology in Patiala.
 
 The planner runs locally and works offline after setup. It uses custom Python algorithms and bundled road data, so it needs no map API key or external routing service.
@@ -14,10 +16,10 @@ flowchart LR
     Planner -->|Pairwise routes| Search
     Search --> Graph["In-memory adjacency list"]
     Data["Campus road data · JSON"] -->|Load at startup| Graph
-    API <-->|SQLAlchemy| DB[("SQLite route history")]
+    API <-->|SQLAlchemy| DB[("SQLite locally / PostgreSQL on Vercel")]
 ```
 
-The browser handles map interaction and displays results. FastAPI serves the frontend, validates requests and runs the routing algorithms. SQLite stores local trips. The hosted version uses Neon PostgreSQL for saved trips, including their inputs, road closures and calculated paths.
+The browser handles map interaction and displays results. FastAPI serves the frontend, validates requests and runs the routing algorithms. SQLite stores local trips. Hosted history requires a Neon PostgreSQL connection. Route planning and CSV export work independently of the database.
 
 When you select **Optimize route**, the backend takes three steps.
 
