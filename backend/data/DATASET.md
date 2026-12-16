@@ -1,0 +1,5 @@
+# Networks
+
+Willow Campus is fictional. Run python -m backend.scripts.demo from the root to regenerate the seeded 12 × 10 network. Coordinates measure metres east and south. Segment lengths follow polyline geometry rounded with a small upward margin. Try Main Gate to Central Library, then close r0. The looping bypass wins on hops. Campus roads close both ways.
+
+Optional in an existing OSMnx 2 environment, run python -m backend.scripts.import_osm --center 30.356 76.364 --radius 600 near Thapar, Patiala. Requires internet. Set $env:ROUTEWISE_GRAPH="backend/data/osm.json" before starting Python. Unset it to restore campus. Geographic x/y are longitude/latitude. Reciprocal two-way records with matching endpoint set, way ID and rounded length collapse to one road. Directed records remain independent. Simplified edges can overlap visually. No tiles are required. Respect provider limits. Imported data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), ODbL. The import was not run because OSMnx was unavailable and installation was excluded.
