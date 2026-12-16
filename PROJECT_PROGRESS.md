@@ -10,7 +10,7 @@
 - [x] 7 Temporary closures
 - [x] 8 Routing API
 - [x] 9 SQLite history and CSV
-- [ ] 10 Responsive navigation
+- [x] 10 Responsive navigation
 - [ ] 11 Interactive planner
 - [ ] 12 Comparison charts
 - [ ] 13 Search playback

@@ -1,0 +1,30 @@
+*{box-sizing:border-box}
+:root{font:15px/1.5 "Segoe UI",system-ui,sans-serif;color:#16253b;background:#f3f6f9;--ink:#087568;--line:#dce4ec}
+header,nav,.row,strong,.spread{display:flex;align-items:center;gap:10px}
+header{padding:0 3%;background:white;border-bottom:1px solid var(--line);justify-content:space-between;flex-wrap:wrap}
+strong{font-size:22px;letter-spacing:-.7px}
+button,input,select{font:inherit;color:inherit;min-height:39px;border:1px solid var(--line);border-radius:8px;background:white;padding:7px 11px;max-width:100%;min-width:0}
+button{cursor:pointer;font-weight:600;font-size:14px}
+button:hover,.active{color:var(--ink);background:#e3f5f1}
+button:disabled{opacity:.46;cursor:default}
+nav button{border:0;border-radius:0;padding:20px 10px;border-bottom:3px solid transparent}
+nav .active{border-color:var(--ink);background:white}
+main{width:min(95%,1530px);margin:22px auto 60px}
+.card{background:white;border:1px solid var(--line);border-radius:15px;padding:19px;min-width:0;box-shadow:0 3px 8px #13274104}
+h1,h2,h3,p{margin:0 0 10px}
+h1{font-size:24px;letter-spacing:-.6px}
+h2{font-size:18px}
+small,p,.muted{color:#53677c;font-size:13px}
+#dataset{color:var(--ink);font-weight:600}
+#notice:not(:empty){position:sticky;top:0;z-index:9;background:#fff2d8;padding:10px 4%;color:#834409}
+.primary{background:var(--ink);color:white;border-color:transparent}
+.primary:hover{background:#105950;color:white}
+.spread{justify-content:space-between;flex-wrap:wrap}
+.row{flex-wrap:wrap}
+.grid{display:grid;grid-template-columns:minmax(310px,350px) minmax(0,1fr);gap:18px;align-items:start}
+.stack{display:grid;gap:14px;min-width:0;grid-template-columns:100%}
+label{font-size:13px;font-weight:600;display:block}
+label input:not([type=checkbox]),select{width:100%;display:block;margin-top:5px;font-size:14px;font-weight:400}
+input[type=checkbox]{min-height:0;accent-color:var(--ink)}
+@media(max-width:980px){header{padding-top:12px}nav{order:3;width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:0}nav button{padding:10px 3px;font-size:12px}}
+@media(max-width:760px){.grid{grid-template-columns:100%}.card{padding:13px}main{margin-top:10px}strong{font-size:19px}#dataset{font-size:11px}}
