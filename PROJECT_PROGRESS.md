@@ -14,7 +14,7 @@
 - [x] 11 Interactive planner
 - [x] 12 Comparison charts
 - [x] 13 Search playback
-- [ ] 14 Integration and edge tests
+- [x] 14 Integration and edge tests
 - [ ] 15 Measured benchmarks
 - [ ] 16 Technical documentation
 - [ ] 17 Interview preparation

@@ -1,0 +1,84 @@
+<!doctype html><meta charset="utf-8">
+<title>RouteWise browser checks</title>
+<button id="run">Run on disposable test database</button>
+<pre id="report"></pre>
+<iframe src="./" width="1200" height="800"></iframe>
+<script type="module">
+const frame=document.querySelector("iframe")
+const report=document.querySelector("#report")
+const wait=ms=>new Promise(resolve=>setTimeout(resolve,ms))
+async function until(check){
+  for(let i=0;i<100;i++){if(check())return;await wait(50)}
+  throw Error("Timeout waiting for "+check)
+}
+function verify(ok,label){
+  if(!ok)throw Error(label)
+  report.textContent+="✓ "+label+"\n"
+}
+document.querySelector("#run").onclick=async()=>{
+ try{
+  const doc=frame.contentDocument
+  const el=id=>doc.getElementById(id)
+  const click=id=>el(id).click()
+  const page=i=>doc.querySelector('[data-page="'+i+'"]').click()
+  const change=(id,v)=>{el(id).value=v;el(id).dispatchEvent(new Event("change"))}
+  const calculate=async()=>{click("calculate");await until(()=>el("save"));return doc.querySelector(".metrics div:nth-child(2) b").textContent}
+  click("reset")
+  change("start","main_gate")
+  for(const id of ["south_gate","central_library","hostel_a","cafeteria"]){
+    change("stop",id)
+    click("add")
+  }
+  verify(el("list").children.length===4,"Four deliveries")
+  change("optimization","original")
+  const baseline=await calculate()
+  change("algorithm","astar")
+  verify(baseline===await calculate(),"A* agrees with Dijkstra at "+baseline)
+  change("optimization","nearest_neighbor_2opt")
+  const best=await calculate()
+  verify(parseFloat(best)<parseFloat(baseline),"Improved to "+best)
+  const blue=()=>[...doc.querySelectorAll('polyline[stroke="#2863ef"]')].map(e=>e.getAttribute("points"))
+  const first=blue()[0]
+  click("close")
+  doc.querySelector('[data-road][points="'+first+'"]').dispatchEvent(new MouseEvent("click",{bubbles:true}))
+  verify(!el("save")&&doc.querySelector('polyline[stroke="#dc3434"]'),"Closure invalidates old route")
+  await calculate()
+  verify(!blue().includes(first),"Detour avoids closed road")
+  click("clear")
+  verify(await calculate()===best,"Reopening restores route")
+  click("save")
+  await until(()=>el("notice").textContent.includes("saved"))
+  page(3)
+  await until(()=>doc.querySelector("[data-open]"))
+  let csv
+  const proto=frame.contentWindow.HTMLAnchorElement.prototype
+  const original=proto.click
+  proto.click=async function(){csv=await (await fetch(this.href)).text()}
+  doc.querySelector("[data-export]").click()
+  await until(()=>csv)
+  proto.click=original
+  verify(csv.includes("main_gate"),"CSV download contains start")
+  doc.querySelector("[data-open]").click()
+  verify(el("save")&&blue().length,"Saved route reloaded")
+  page(1)
+  await until(()=>doc.querySelector("[data-show]"))
+  verify(doc.querySelectorAll(".bar").length===9,"Three comparison charts")
+  page(2)
+  await until(()=>el("play"))
+  change("to","south_gate")
+  click("run")
+  await until(()=>el("play"))
+  click("play")
+  await wait(450)
+  click("pause")
+  verify(el("position").textContent.startsWith("Paused")&&!el("position").textContent.startsWith("Paused · 0"),"Play and pause")
+  click("step")
+  click("restart")
+  page(0)
+  frame.width=375
+  await wait(150)
+  verify(doc.documentElement.scrollWidth<=375,"Mobile planner fits 375px")
+  report.textContent+="PASS"
+ }catch(error){report.textContent+="FAIL "+error}
+}
+</script>
