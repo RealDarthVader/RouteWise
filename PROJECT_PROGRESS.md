@@ -15,7 +15,7 @@
 - [x] 12 Comparison charts
 - [x] 13 Search playback
 - [x] 14 Integration and edge tests
-- [ ] 15 Measured benchmarks
+- [x] 15 Measured benchmarks
 - [ ] 16 Technical documentation
 - [ ] 17 Interview preparation
 - [ ] 18 Seven-day learning guide

@@ -1,0 +1,47 @@
+[
+  {
+    "end": "central_library",
+    "blocked": "r0",
+    "original": 236.32999999999998,
+    "detour": 358.74,
+    "added": 122.41000000000003,
+    "visited": 6,
+    "ms": 0.008400005754083395
+  },
+  {
+    "end": "south_gate",
+    "blocked": "r0",
+    "original": 1941.1999999999998,
+    "detour": 1973.6,
+    "added": 32.40000000000009,
+    "visited": 120,
+    "ms": 0.1553000183776021
+  },
+  {
+    "end": "cafeteria",
+    "blocked": "r0",
+    "original": 1137.13,
+    "detour": 1266.51,
+    "added": 129.37999999999988,
+    "visited": 81,
+    "ms": 0.09590000263415277
+  },
+  {
+    "end": "hostel_a",
+    "blocked": "r11",
+    "original": 390.34999999999997,
+    "detour": 1399.9299999999998,
+    "added": 1009.5799999999999,
+    "visited": 97,
+    "ms": 0.10710000060498714
+  },
+  {
+    "end": "sports_complex",
+    "blocked": "r0",
+    "original": 1656.12,
+    "detour": 1688.52,
+    "added": 32.40000000000009,
+    "visited": 112,
+    "ms": 0.12429998605512083
+  }
+]

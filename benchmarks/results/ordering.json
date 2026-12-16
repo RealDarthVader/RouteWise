@@ -1,0 +1,222 @@
+[
+  {
+    "k": 3,
+    "trial": 0,
+    "points": "j22 j17 j103 j8",
+    "original": 2415.0899999999997,
+    "greedy": 1527.71,
+    "improved": 1527.71,
+    "best": 1527.71,
+    "saved_pct": 36.743144147837135,
+    "ms": 0.7677000248804688
+  },
+  {
+    "k": 3,
+    "trial": 1,
+    "points": "j91 arts_centre j92 hostel_c",
+    "original": 2597.6200000000003,
+    "greedy": 2030.3100000000004,
+    "improved": 2030.3100000000004,
+    "best": 2030.3100000000004,
+    "saved_pct": 21.83960702489201,
+    "ms": 1.053999993018806
+  },
+  {
+    "k": 3,
+    "trial": 2,
+    "points": "j87 j111 j109 j96",
+    "original": 626.6,
+    "greedy": 626.6,
+    "improved": 626.6,
+    "best": 626.6,
+    "saved_pct": 0.0,
+    "ms": 0.2592999953776598
+  },
+  {
+    "k": 3,
+    "trial": 3,
+    "points": "j107 j13 parking_area j90",
+    "original": 3290.88,
+    "greedy": 2279.63,
+    "improved": 2279.63,
+    "best": 2279.63,
+    "saved_pct": 30.728862796577207,
+    "ms": 1.2207000108901411
+  },
+  {
+    "k": 3,
+    "trial": 4,
+    "points": "j16 j114 j113 j52",
+    "original": 2241.13,
+    "greedy": 1626.98,
+    "improved": 1626.98,
+    "best": 1626.98,
+    "saved_pct": 27.403586583553835,
+    "ms": 0.9239999926649034
+  },
+  {
+    "k": 5,
+    "trial": 0,
+    "points": "j83 j90 j95 j10 j77 j67",
+    "original": 4104.55,
+    "greedy": 2250.58,
+    "improved": 2051.22,
+    "best": 2051.22,
+    "saved_pct": 50.02570318305296,
+    "ms": 1.9025999936275184
+  },
+  {
+    "k": 5,
+    "trial": 1,
+    "points": "j53 j76 j108 j12 j30 j28",
+    "original": 2840.85,
+    "greedy": 2676.67,
+    "improved": 2489.7799999999997,
+    "best": 2489.7799999999997,
+    "saved_pct": 12.357921044757736,
+    "ms": 2.126700012013316
+  },
+  {
+    "k": 5,
+    "trial": 2,
+    "points": "j55 j46 j93 j58 j87 j92",
+    "original": 3577.45,
+    "greedy": 2412.44,
+    "improved": 2215.17,
+    "best": 2215.17,
+    "saved_pct": 38.07963773078589,
+    "ms": 1.8872999935410917
+  },
+  {
+    "k": 5,
+    "trial": 3,
+    "points": "j52 j100 j57 j10 j85 j35",
+    "original": 5378.9,
+    "greedy": 3202.1600000000003,
+    "improved": 3000.6099999999997,
+    "best": 3000.6099999999997,
+    "saved_pct": 44.2151741062299,
+    "ms": 2.353400021092966
+  },
+  {
+    "k": 5,
+    "trial": 4,
+    "points": "j69 j27 j118 j87 j31 j35",
+    "original": 4489.53,
+    "greedy": 3511.7799999999997,
+    "improved": 2777.25,
+    "best": 2777.25,
+    "saved_pct": 38.13940434744839,
+    "ms": 1.9674999930430204
+  },
+  {
+    "k": 7,
+    "trial": 0,
+    "points": "j48 j114 j90 j41 j103 j118 j79 j100",
+    "original": 3979.42,
+    "greedy": 3378.6400000000003,
+    "improved": 2835.04,
+    "best": 2835.04,
+    "saved_pct": 28.75745711686628,
+    "ms": 2.935199998319149
+  },
+  {
+    "k": 7,
+    "trial": 1,
+    "points": "j113 hostel_a j96 j56 j93 j10 j27 j70",
+    "original": 6697.040000000001,
+    "greedy": 5070.99,
+    "improved": 4680.99,
+    "best": 4680.99,
+    "saved_pct": 30.103598007477945,
+    "ms": 4.595000005792826
+  },
+  {
+    "k": 7,
+    "trial": 2,
+    "points": "j21 j27 j3 j28 auditorium j60 j85 j30",
+    "original": 5033.6,
+    "greedy": 2664.94,
+    "improved": 2664.94,
+    "best": 2664.94,
+    "saved_pct": 47.0569771137953,
+    "ms": 3.5883999953512102
+  },
+  {
+    "k": 7,
+    "trial": 3,
+    "points": "j8 j30 j70 j72 j79 j19 student_centre j42",
+    "original": 5075.01,
+    "greedy": 2422.74,
+    "improved": 2379.31,
+    "best": 2379.31,
+    "saved_pct": 53.11713671500154,
+    "ms": 4.672300012316555
+  },
+  {
+    "k": 7,
+    "trial": 4,
+    "points": "j15 j29 j49 j86 j92 j105 j57 j76",
+    "original": 4051.3,
+    "greedy": 3335.1400000000003,
+    "improved": 3029.0,
+    "best": 3029.0,
+    "saved_pct": 25.233875546121002,
+    "ms": 3.7352000072132796
+  },
+  {
+    "k": 10,
+    "trial": 0,
+    "points": "sports_complex j91 j24 j70 j99 student_centre j50 j45 j114 j34 j105",
+    "original": 8262.279999999999,
+    "greedy": 4122.08,
+    "improved": 4087.33,
+    "best": 4087.33,
+    "saved_pct": 50.5302410472654,
+    "ms": 7.812800002284348
+  },
+  {
+    "k": 10,
+    "trial": 1,
+    "points": "j45 j3 j22 j75 j90 j19 j81 j65 j66 j83 j117",
+    "original": 6862.0599999999995,
+    "greedy": 5181.45,
+    "improved": 3891.47,
+    "best": 3891.47,
+    "saved_pct": 43.290061585005084,
+    "ms": 8.468400017591193
+  },
+  {
+    "k": 10,
+    "trial": 2,
+    "points": "j22 j52 j93 j100 north_hall arts_centre j65 j85 j76 j88 j45",
+    "original": 6669.65,
+    "greedy": 4424.1900000000005,
+    "improved": 3897.56,
+    "best": 3897.56,
+    "saved_pct": 41.562750669075584,
+    "ms": 7.023300015134737
+  },
+  {
+    "k": 10,
+    "trial": 3,
+    "points": "j27 j87 j51 j118 south_gate academic_block_b j39 j36 j19 j33 j109",
+    "original": 6980.16,
+    "greedy": 4440.74,
+    "improved": 4440.74,
+    "best": 4440.74,
+    "saved_pct": 36.38054142025398,
+    "ms": 9.334399976069108
+  },
+  {
+    "k": 10,
+    "trial": 4,
+    "points": "j48 j78 j29 j106 j15 j111 j90 j35 j79 j75 j53",
+    "original": 7712.82,
+    "greedy": 4550.01,
+    "improved": 4550.01,
+    "best": 4550.01,
+    "saved_pct": 41.00718025313698,
+    "ms": 7.189199997810647
+  }
+]
