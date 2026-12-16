@@ -1,7 +1,7 @@
 import pytest
 import networkx as nx
 from backend.scripts.demo import generate
-from backend.search import dijkstra
+from backend.search import dijkstra, bfs
 
 
 @pytest.mark.parametrize("seed", range(4))
@@ -12,6 +12,7 @@ def test_reference(seed):
         (e.source, e.target, e.distance_m) for e in g.edges.values()
     )
     for a, b in [("j0", "j49"), ("j3", "j28"), ("j2", "j2")]:
+        assert bfs(g, a, b)["hops"] == nx.shortest_path_length(ref, a, b)
         answer = dijkstra(g, a, b)
         assert answer["distance_m"] == pytest.approx(
             nx.shortest_path_length(ref, a, b, weight="weight")
@@ -48,3 +49,14 @@ def test_fallback():
     g.add_node(Node("t", "", 0, 1))
     g.add_edge(Edge("r", "s", "t", 1))
     assert not g.safe and a_star(g, "s", "t")["distance_m"] == 1
+
+
+def test_bypass():
+    g = generate()
+    args = g, "main_gate", "central_library"
+    assert bfs(*args)["hops"] == 1
+    assert (
+        bfs(*args)["distance_m"]
+        > a_star(*args)["distance_m"]
+        == dijkstra(*args)["distance_m"]
+    )

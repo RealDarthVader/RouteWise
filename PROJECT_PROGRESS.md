@@ -5,7 +5,7 @@
 - [x] 2 Demo network and OSM importer
 - [x] 3 Dijkstra
 - [x] 4 A-star
-- [ ] 5 Breadth-first search
+- [x] 5 Breadth-first search
 - [ ] 6 Delivery optimization
 - [ ] 7 Temporary closures
 - [ ] 8 Routing API

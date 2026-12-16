@@ -1,5 +1,6 @@
-"""Shortest paths with optional, bounded expansion snapshots."""
+from collections import deque
 
+"""Shortest paths with optional, bounded expansion snapshots."""
 from heapq import heappush, heappop
 from time import perf_counter
 from math import inf
@@ -83,3 +84,31 @@ def a_star(graph, start, destination, blocked_edges=frozenset(), trace=False):
         )
 
     return weighted(graph, start, destination, blocked_edges, trace, estimate)
+
+
+def bfs(graph, start, destination, blocked_edges=frozenset(), trace=False):
+    """Discover each location once in increasing hop count."""
+    begin = perf_counter()
+    events = [] if trace else None
+    queue = deque(
+        [start] if start in graph.nodes and destination in graph.nodes else []
+    )
+    parents = {}
+    visited = {}
+    cost = {start: 0}
+    while queue:
+        u = queue.popleft()
+        visited[u] = True
+        if u != destination:
+            for v, e in graph.neighbors(u, blocked_edges):
+                if v not in cost:
+                    cost[v] = cost[u] + e.distance_m
+                    parents[v] = (u, e.id)
+                    queue.append(v)
+        record(events, u, cost, visited)
+        if u == destination:
+            break
+    return result(start, destination, parents, cost, visited, begin, events)
+
+
+SEARCH = {"bfs": bfs, "astar": a_star, "dijkstra": dijkstra}
