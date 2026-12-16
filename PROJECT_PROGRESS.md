@@ -8,7 +8,7 @@
 - [x] 5 Breadth-first search
 - [x] 6 Delivery optimization
 - [x] 7 Temporary closures
-- [ ] 8 Routing API
+- [x] 8 Routing API
 - [ ] 9 SQLite history and CSV
 - [ ] 10 Responsive navigation
 - [ ] 11 Interactive planner
