@@ -9,7 +9,7 @@
 - [x] 6 Delivery optimization
 - [x] 7 Temporary closures
 - [x] 8 Routing API
-- [ ] 9 SQLite history and CSV
+- [x] 9 SQLite history and CSV
 - [ ] 10 Responsive navigation
 - [ ] 11 Interactive planner
 - [ ] 12 Comparison charts

@@ -1,3 +1,15 @@
+from contextlib import asynccontextmanager
+from backend import history
+from fastapi.staticfiles import StaticFiles
+from pathlib import Path
+
+
+@asynccontextmanager
+async def lifespan(app):
+    history.metadata.create_all(history.engine)
+    yield
+
+
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.exceptions import RequestValidationError
@@ -8,7 +20,7 @@ from backend.search import SEARCH
 from backend.optimize import optimize
 
 graph, data = load()
-app = FastAPI(title="RouteWise")
+app = FastAPI(title="RouteWise", lifespan=lifespan)
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:5173", "http://127.0.0.1:5173"],
@@ -89,3 +101,11 @@ def compare(request: Pair) -> dict[str, PathResult]:
 def plan(request: Plan) -> Summary:
     validate(request)
     return optimize(graph, **request.model_dump())
+
+
+app.include_router(history.router(data["id"], plan))
+app.mount(
+    "/",
+    StaticFiles(directory=Path(__file__).parents[1] / "frontend", html=True),
+    name="web",
+)
