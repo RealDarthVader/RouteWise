@@ -32,6 +32,16 @@ Road closures apply only to the current request. The search skips blocked road I
 
 [Architecture details](docs/ARCHITECTURE.md) · [Request walkthrough](docs/CODE_WALKTHROUGH.md) · [Algorithm guide](docs/ALGORITHMS.md)
 
+## Live screenshots
+
+These views come from the [live Thapar Campus planner](https://route-wise-teal.vercel.app/). Select a screenshot to open it at full size.
+
+| Route planner | Algorithm comparison | Algorithm visualizer |
+|:---:|:---:|:---:|
+| [![Four campus deliveries reordered to save 36.8% of the original distance](docs/screenshots/planner.jpg)](docs/screenshots/planner.jpg) | [![Main Entrance to Library results for BFS, A* and Dijkstra with distance and search charts](docs/screenshots/comparison.jpg)](docs/screenshots/comparison.jpg) | [![Dijkstra paused at B Block on step 21 of 27 with eight nodes in the frontier](docs/screenshots/visualizer.jpg)](docs/screenshots/visualizer.jpg) |
+
+On the trip from **Main Entrance to Library**, BFS finds an eight-hop route covering 833.1 m. A* and Dijkstra both take eleven hops but cover only 640 m. The visualizer shows how Dijkstra explores the campus along the way.
+
 ## Example delivery run
 
 Start at **Main Entrance** on Thapar Campus. Add Hostel D, Library, Sports Complex and TSLAS Gate in that order. Choose **A\*** and **Nearest Neighbour + 2-opt**, with **Return to start** turned off.
