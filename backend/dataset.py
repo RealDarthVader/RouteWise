@@ -9,9 +9,10 @@ from backend.graph import Edge, Node, RoadGraph
 DATA = Path(__file__).parent / "data"
 
 
-def save(g, name, path):
+def save(g, name, path, **metadata):
     data = dict(
         name=name,
+        **metadata,
         geographic=g.geographic,
         nodes=list(map(asdict, g.nodes.values())),
         edges=list(map(asdict, g.edges.values())),
