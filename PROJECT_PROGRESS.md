@@ -12,7 +12,7 @@
 - [x] 9 SQLite history and CSV
 - [x] 10 Responsive navigation
 - [x] 11 Interactive planner
-- [ ] 12 Comparison charts
+- [x] 12 Comparison charts
 - [ ] 13 Search playback
 - [ ] 14 Integration and edge tests
 - [ ] 15 Measured benchmarks

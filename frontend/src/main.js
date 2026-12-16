@@ -9,7 +9,11 @@ const graph=await api("graph")
 $("dataset").textContent=(graph.geographic?"":"Demo · ")+graph.name
 graph.labels=Object.fromEntries([...graph.nodes].sort((a,b)=>b.category.localeCompare(a.category)).map(n=>[n.id,n.name]))
 import { planner,history } from "./planner.js"
+import { lab } from "./lab.js"
+let stop
 function go(i){
+  stop?.()
+  if(i===1)stop=lab(graph)
   message()
   document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",+b.dataset.page===i))
   if(i===0)planner(graph)

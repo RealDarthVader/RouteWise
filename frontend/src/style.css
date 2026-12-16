@@ -40,3 +40,10 @@ input[type=checkbox]{min-height:0;accent-color:var(--ink)}
 .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:14px}
 .metrics div{background:#f5f8fb;padding:10px;border-radius:8px}
 @media(max-width:500px){#canvas{height:300px}.stop button{min-height:38px}}
+.scroll{overflow:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:left;border-bottom:1px solid var(--line);padding:9px}
+.bar{display:grid;grid-template-columns:66px 1fr 78px;align-items:center;gap:10px;margin-bottom:10px;font-size:14px}
+.bar i{background:#109482;height:13px;border-radius:4px}
+h3{font-size:15px;margin-top:16px}
+#key{font-size:13px;margin-top:10px}
