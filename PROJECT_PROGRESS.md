@@ -11,7 +11,7 @@
 - [x] 8 Routing API
 - [x] 9 SQLite history and CSV
 - [x] 10 Responsive navigation
-- [ ] 11 Interactive planner
+- [x] 11 Interactive planner
 - [ ] 12 Comparison charts
 - [ ] 13 Search playback
 - [ ] 14 Integration and edge tests

@@ -1,4 +1,4 @@
-import { $, esc, message, api } from "./ui.js"
+import { $, message, api } from "./ui.js"
 
 const pages=["Route Planner","Algorithm Comparison","Algorithm Visualizer","Route History"]
 window.onunhandledrejection=e=>message(e.reason.message)
@@ -8,4 +8,13 @@ $("root").innerHTML=`<header><strong><svg width="34" height="34" viewBox="0 0 36
 const graph=await api("graph")
 $("dataset").textContent=(graph.geographic?"":"Demo · ")+graph.name
 graph.labels=Object.fromEntries([...graph.nodes].sort((a,b)=>b.category.localeCompare(a.category)).map(n=>[n.id,n.name]))
-$("view").innerHTML="<h1>"+esc(pages[0])+"</h1>"
+import { planner,history } from "./planner.js"
+function go(i){
+  message()
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",+b.dataset.page===i))
+  if(i===0)planner(graph)
+  if(i===3)history(graph,go)
+  window.scrollTo(0,0)
+}
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>go(+b.dataset.page))
+go(0)
