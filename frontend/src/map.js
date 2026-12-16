@@ -72,8 +72,8 @@ export function roadMap(g,state,choose,block){
       const [x,y]=coords[n.id],i=state.stops.indexOf(n.id),start=n.id===state.start
       const pin=start||i>=0,place=n.category==="place"
       const color=state.colors?.[n.id]||(start?"#075e52":pin?"#245ae5":place?"#419485":"#b4c2ce")
-      const label=place?`<text y="${pin?46:29}" class="place">${esc(n.name)}</text>`:""
-      const item=`<g transform="translate(${x} ${y})"><title>${esc(n.name)} · ${esc(n.id)}</title><circle r="${pin?23:state.colors?13:place?10:6}" fill="${color}" stroke="white" stroke-width="3"/>${pin?`<text y="8" fill="white" font-size="24">${start?"S":i+1}</text>`:""}${label}</g>`
+      const label=place?`<text y="${pin?51:35}" class="place">${esc(n.name)}</text>`:""
+      const item=`<g transform="translate(${x} ${y})"><title>${esc(n.name)} · ${esc(n.id)}</title><circle r="${pin?23:state.colors?13:place?13:7}" fill="${color}" stroke="white" stroke-width="3"/>${pin?`<text y="8" fill="white" font-size="24">${start?"S":i+1}</text>`:""}${label}</g>`
       ;(pin?markers:dots).push(item)
     }
     svg.innerHTML=`<g pointer-events="none">

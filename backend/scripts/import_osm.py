@@ -1,8 +1,9 @@
 """Optional only, requires an existing OSMnx environment."""
 
 import argparse
+
 from backend.dataset import DATA, save
-from backend.graph import RoadGraph, Node, Edge
+from backend.graph import Edge, Node, RoadGraph
 
 
 def convert(source):

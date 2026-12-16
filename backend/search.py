@@ -1,9 +1,9 @@
-from collections import deque
-
 """Shortest paths with optional, bounded expansion snapshots."""
-from heapq import heappush, heappop
-from time import perf_counter
+
+from collections import deque
+from heapq import heappop, heappush
 from math import inf
+from time import perf_counter
 
 
 def result(start, end, parents, cost, visited, begin, events):

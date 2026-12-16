@@ -58,8 +58,13 @@ export function lab(g,visual=false){
         if(run.isConnected&&version===token)timer=playback(g,s,draw,r,algorithm)
       }else{
         const plan=trip.input
-        const sample=plan.start&&plan.stops.length?plan:{...plan,start:g.nodes[0].id,stops:[g.nodes.at(-1).id,g.nodes[2].id,g.nodes[5].id]}
-        const [answers,multi]=await Promise.all([api("routes/compare",pair),api("routes/optimize",{...sample,blocked_edges:s.blocked_edges})])
+        const sample=plan.start&&plan.stops.length
+          ? {start:plan.start,stops:plan.stops,return_to_start:plan.return_to_start,algorithm:plan.algorithm}
+          : {start:g.nodes[0].id,stops:[...new Set([g.nodes.at(-1),g.nodes[2],g.nodes[5]].filter(n=>n&&n!==g.nodes[0]).map(n=>n.id))]}
+        const [answers,multi]=await Promise.all([
+          api("routes/compare",pair),
+          sample.stops.length ? api("routes/optimize",{...sample,blocked_edges:s.blocked_edges}) : null
+        ])
         if(run.isConnected&&version===token)comparison(g,s,draw,answers,multi)
       }
     }catch(error){
@@ -82,7 +87,7 @@ function comparison(g,s,draw,answers,multi){
     <tbody>${rows.map(([id,r])=>`<tr><td><button data-show="${id}">${names[id]}</button></td><td>${id==="bfs"?"Hops":"Distance"}</td><td>${metres(r.distance_m)}</td><td>${r.hops??"—"}</td><td>${r.nodes_visited}</td><td>${r.execution_time_ms.toFixed(4)}</td><td>${r.reachable?"Yes":"No"}</td></tr>`).join("")}</tbody></table></div>
     ${chart("Execution time (ms)","execution_time_ms")}${chart("Nodes visited","nodes_visited")}${chart("Distance (m)","distance_m")}
     <h2>Delivery ordering</h2><p>Uses the planner stops or a sample trip if empty, with the comparison closures.</p>
-    ${Object.entries({original:"Original",greedy:"Nearest Neighbour",improved:"Nearest Neighbour + 2-opt"}).map(([k,title])=>`<b>${title} · ${metres(multi[k].distance_m)}</b><p>${esc(multi[k].error||multi[k].order.map(id=>g.labels[id]).join(" → "))}</p>`).join("")}`
+    ${!multi?"Choose a larger network.":Object.entries({original:"Original",greedy:"Nearest Neighbour",improved:"Nearest Neighbour + 2-opt"}).map(([k,title])=>`<b>${title} · ${metres(multi[k].distance_m)}</b><p>${esc(multi[k].error||multi[k].order.map(id=>g.labels[id]).join(" → "))}</p>`).join("")}`
   const buttons=document.querySelectorAll("[data-show]")
   buttons.forEach(b=>b.onclick=()=>{
     buttons.forEach(other=>other.classList.toggle("active",b===other))

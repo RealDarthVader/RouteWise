@@ -1,8 +1,9 @@
 """Run as python -m backend.scripts.demo."""
 
-from backend.dataset import DATA, save
-from backend.graph import RoadGraph, Node, Edge
 from random import Random
+
+from backend.dataset import DATA, save
+from backend.graph import Edge, Node, RoadGraph
 
 PLACES = {
     0: "Main Gate",

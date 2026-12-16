@@ -1,7 +1,17 @@
 from contextlib import asynccontextmanager
-from backend import history
-from fastapi.staticfiles import StaticFiles
 from pathlib import Path
+
+from fastapi import FastAPI, HTTPException, Query
+from fastapi.exceptions import RequestValidationError
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from fastapi.staticfiles import StaticFiles
+
+from backend import history
+from backend.dataset import load
+from backend.optimize import optimize
+from backend.schemas import Pair, PathResult, Plan, Search, Summary
+from backend.search import SEARCH
 
 
 @asynccontextmanager
@@ -9,15 +19,6 @@ async def lifespan(app):
     history.metadata.create_all(history.engine)
     yield
 
-
-from fastapi import FastAPI, HTTPException, Query
-from fastapi.middleware.cors import CORSMiddleware
-from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
-from backend.dataset import load
-from backend.schemas import Pair, Search, Plan, PathResult, Summary
-from backend.search import SEARCH
-from backend.optimize import optimize
 
 graph, data = load()
 app = FastAPI(title="RouteWise", lifespan=lifespan)

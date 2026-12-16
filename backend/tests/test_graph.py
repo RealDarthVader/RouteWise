@@ -1,5 +1,6 @@
 import pytest
-from backend.graph import Node, Edge, RoadGraph
+
+from backend.graph import Edge, Node, RoadGraph
 
 
 @pytest.fixture
@@ -33,3 +34,22 @@ def test_missing(graph):
 
 def test_nearest(graph):
     assert graph.nearest(1.9, 0).id == "C"
+
+
+def test_osm_conversion():
+    from types import SimpleNamespace
+
+    import networkx as nx
+
+    from backend.scripts.import_osm import convert
+
+    roads = nx.MultiDiGraph()
+    for i in range(3):
+        roads.add_node(i, x=i / 1000, y=0)
+    points = [(0, 0), (0.0005, 0.0002), (0.001, 0)]
+    roads.add_edge(0, 1, length=130, geometry=SimpleNamespace(coords=points))
+    roads.add_edge(1, 0, length=130)
+    roads.add_edge(1, 2, length=125, oneway=True)
+    g = convert(roads)
+    assert len(g.edges) == 2 and g.edges["0"].geometry == points
+    assert g.weight("1", "0") == 130 and g.weight("2", "1") is None

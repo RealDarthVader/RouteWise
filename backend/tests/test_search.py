@@ -1,7 +1,9 @@
-import pytest
 import networkx as nx
+import pytest
+
+from backend.graph import Edge, Node, RoadGraph
 from backend.scripts.demo import generate
-from backend.search import dijkstra, bfs
+from backend.search import a_star, bfs, dijkstra
 
 
 @pytest.mark.parametrize("seed", range(4))
@@ -19,10 +21,6 @@ def test_reference(seed):
         )
         assert answer["path"][0] == a and answer["path"][-1] == b
         assert len(set(answer["visited_order"])) == answer["nodes_visited"]
-
-
-from backend.search import a_star
-from backend.graph import RoadGraph, Node, Edge
 
 
 @pytest.mark.parametrize("seed", range(3))

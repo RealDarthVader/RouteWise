@@ -1,7 +1,7 @@
 """Roads are stored once. Adjacency entries indicate legal travel directions."""
 
 from dataclasses import dataclass
-from math import isfinite, hypot, radians, sin, cos, asin, sqrt
+from math import asin, cos, hypot, isfinite, radians, sin, sqrt
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,8 @@
 """Small single-vehicle plans with a per-request directed path cache."""
 
-from time import perf_counter
 from math import inf, isfinite
+from time import perf_counter
+
 from backend.search import SEARCH
 
 

@@ -1,7 +1,8 @@
 import pytest
-from backend.search import SEARCH
+
 from backend.dataset import load
 from backend.optimize import optimize
+from backend.search import SEARCH
 
 
 @pytest.mark.parametrize("search", SEARCH.values())

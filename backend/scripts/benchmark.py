@@ -1,15 +1,17 @@
 """Regenerate measured tables and raw results from the project root."""
 
-import csv, json, platform
-from pathlib import Path
+import csv
+import json
+import platform
 from itertools import permutations
 from random import Random
 from statistics import mean, median, quantiles
 from time import perf_counter
+
+from backend.dataset import DATA, load
+from backend.optimize import cost, greedy, matrix, optimize, two_opt
 from backend.scripts.demo import generate
 from backend.search import SEARCH, dijkstra
-from backend.optimize import cost, matrix, optimize, greedy, two_opt
-from backend.dataset import load, DATA
 
 ROOT = DATA.parents[1]
 OUT = ROOT / "benchmarks" / "results"

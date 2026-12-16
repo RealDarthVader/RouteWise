@@ -1,8 +1,9 @@
 import pytest
+from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
+
 from backend import history
 from backend.main import app, data
-from fastapi.testclient import TestClient
 
 
 @pytest.fixture

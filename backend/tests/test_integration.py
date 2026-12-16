@@ -1,9 +1,10 @@
 import pytest
-from backend.tests.test_api import client
+
+from backend.graph import Edge, Node, RoadGraph
 from backend.main import data, graph
-from backend.search import SEARCH
-from backend.graph import RoadGraph, Node, Edge
 from backend.optimize import optimize
+from backend.search import SEARCH
+from backend.tests.test_api import client
 
 plan = {
     "start": "main_gate",

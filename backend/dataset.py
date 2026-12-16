@@ -1,7 +1,10 @@
-import hashlib, json, os
-from pathlib import Path
+import hashlib
+import json
+import os
 from dataclasses import asdict
-from backend.graph import Node, Edge, RoadGraph
+from pathlib import Path
+
+from backend.graph import Edge, Node, RoadGraph
 
 DATA = Path(__file__).parent / "data"
 

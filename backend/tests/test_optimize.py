@@ -1,7 +1,9 @@
 from itertools import permutations
+
 import pytest
+
 from backend.dataset import load
-from backend.optimize import optimize, matrix, cost, two_opt
+from backend.optimize import cost, matrix, optimize, two_opt
 
 g, _ = load()
 start = "main_gate"
