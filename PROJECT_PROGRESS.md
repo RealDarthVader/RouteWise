@@ -21,7 +21,13 @@
 - [x] 18 Seven-day learning guide
 - [x] 19 Final QA and CI
 
-## Verification notes
+- [x] 20 Trace the Thapar diagram and calibrate the auditorium road
+- [x] 21 Integrate campus routing and interactive map selection
+- [x] 22 Document the two networks and verify campus routing
+
+Campus checks covered all 103 vertices from Main Entrance, detours, API comparisons, visualization events, history and CSV. Browser checks confirmed the 300 m route, the approximately 373 m detour and the original demo workflow. The campus measurements remain estimates.
+
+## Original verification notes
 
 - 60 Python tests and 3 Node tests passed. No failures or skips. Ruff and static build passed.
 - The four-stop browser test passed twice, including CSV blob contents and 375 px planner width. Direct map selection was checked separately.

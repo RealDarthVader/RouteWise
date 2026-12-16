@@ -1,5 +1,7 @@
 # Seven days to explain RouteWise
 
+Choose **Demo / custom map** in the header for the Willow Campus examples in this guide. The web app opens on Thapar Campus.
+
 Work from the repository root. Spend 15 minutes reading, 30 minutes writing code and 15 minutes explaining it without notes. Make practice changes in a separate copy. Use a disposable database and reset the demo after experiments. Attempt each exercise before reading the check.
 
 ## Day 1 · Trace the application

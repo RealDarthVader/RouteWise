@@ -1,5 +1,7 @@
 # Interview rehearsal
 
+Choose **Demo / custom map** in the header for the Willow Campus examples in this guide. The web app opens on Thapar Campus.
+
 Explain only what you have verified. Credit assistance honestly. Replace personal prompts with your own experience.
 
 ## 30 seconds

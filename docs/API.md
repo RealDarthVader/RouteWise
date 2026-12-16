@@ -1,6 +1,8 @@
 # Local HTTP API
 
-Base URL http://127.0.0.1:8000/api. Send application/json for POST. GET and DELETE take no body. Interactive schemas and responses are in /docs when Swagger assets are available. The app itself needs no internet.
+Use http://127.0.0.1:8000/thapar/api for the default campus view. For example, POST /thapar/api/routes/shortest with {"start":"main_gate","destination":"auditorium"} returns about 300 m. Graph metadata includes diagram.scale in metres per source pixel and diagram.targets for building selection. Distances are schematic estimates.
+
+The following examples use the Willow demo base URL http://127.0.0.1:8000/api. Health is shared at /api/health. Send application/json for POST. GET and DELETE take no body. Interactive schemas and responses are in /docs when Swagger assets are available. The app itself needs no internet.
 
 ## Example bodies
 

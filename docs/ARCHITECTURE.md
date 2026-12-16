@@ -4,7 +4,7 @@ A graph links vertices (locations) by edges (roads). RoadGraph.nodes and edges i
 
 ## Request lifecycle
 
-FastAPI serves native ES modules and the JSON API. On startup the dataset loader creates one read-only road network per process. The browser owns unfinished trips, temporary closures, selected chart and playback cursor. The backend owns all route costs and calculations.
+FastAPI serves native ES modules and the JSON API. On startup the dataset loader creates two read-only road networks per process. The network_api function binds a separate routing handler set to each graph. The client chooses a URL prefix so one tab cannot change the other tab’s network. The browser owns unfinished trips, temporary closures, selected chart and playback cursor. The backend owns all route costs and calculations.
 
 1. Optimize route snapshots the form via JSON and disables duplicate submission.
 2. Pydantic validates the plan. The endpoint verifies all IDs and passes ordinary arguments to optimize.

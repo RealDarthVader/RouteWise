@@ -1,6 +1,6 @@
 # RouteWise — Smart Delivery Route Optimizer
 
-A courier can take the shortest road between every pair of deliveries and still waste kilometres by visiting them in the wrong order. RouteWise lets you separate those decisions on a fictional campus. Enter a trip, compare orders, close roads, replay search steps and save the outcome locally.
+A courier can take the shortest road between every pair of deliveries and still waste kilometres by visiting them in the wrong order. RouteWise lets you separate those decisions on the supplied Thapar campus diagram or a fictional demo network. Enter a trip, compare orders, close roads, replay search steps and save the outcome locally.
 
 ## Run on this Windows workspace
 
@@ -33,7 +33,15 @@ python3 -m venv .venv
 
 The UI uses native JavaScript modules, CSS, SVG and Fetch to work with no additional packages. There is no npm install step. Tested locally with Python 3.13.2, Node 24.15.0 and npm 11.12.1. FastAPI validates requests through Pydantic. SQLAlchemy Core stores history in SQLite. Set environment variables in the shell using [.env.example](.env.example) as a reference. Files named .env are not loaded automatically.
 
-## Try it
+## Thapar Campus
+
+The planner opens on Thapar. Click Main Entrance and the Main Auditorium building, then calculate. The direct route is approximately 300 m by calibration. Close the road between the parking turn and auditorium turn and recalculate for a roughly 373 m alternative.
+
+For an ordering exercise enter Main Entrance → Hostel D → Library → Sports Complex → TSLAS Gate. On this drawing the baseline is about 4.11 km and the best tested order is about 2.60 km. These are diagram estimates. Road access and real travel distances have not been surveyed. Switch networks using the header menu. Save first, because switching resets the form.
+
+## Willow Campus demo
+
+Select **Demo / custom map** in the header for the fictional network used by the benchmarks and exercises.
 
 1. Click Main Gate, South Gate, Central Library, Hostel A and Cafeteria in that order. Search and dropdowns work too. Use the arrows to reorder or × to remove.
 2. Compare Dijkstra and A* with Original order. Then select Nearest Neighbour + 2-opt and calculate. This trip went from 5,683.5 m to 3,049.0 m. Change speed to see the time estimate change. Try returning to the start.
@@ -49,7 +57,7 @@ flowchart LR
   API --> DB[(SQLite history)]
 ```
 
-[API reference](docs/API.md) covers graph and location queries, shortest paths, optimization, comparison, visualization and history. The [dataset](backend/data/DATASET.md) contains 120 vertices and 179 roads. No tile or routing service is required. The optional OSMnx preprocessing script has not been run against live data.
+[API reference](docs/API.md) covers graph and location queries, shortest paths, optimization, comparison, visualization and history. The [datasets](backend/data/DATASET.md) include Thapar with 103 vertices and 123 roads and Willow with 120 vertices and 179 roads. No tile or routing service is required. The optional OSMnx preprocessing script has not been run against live data.
 
 ## Verification
 

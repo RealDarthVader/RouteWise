@@ -1,5 +1,7 @@
 # Follow one request
 
+Choose **Demo / custom map** in the header for the Willow Campus examples in this guide. The web app opens on Thapar Campus.
+
 Use the repository root for all commands. Open browser developer tools on the Network panel if you want to inspect the JSON. In this build a plain JavaScript object plays the role of component state.
 
 1. **frontend/index.html and src/main.js** provide the root and navigation. The initial graph response becomes a dictionary from IDs to display labels. go switches pages and stops playback so a timer cannot draw on a different page.
