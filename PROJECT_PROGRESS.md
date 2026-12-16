@@ -18,5 +18,5 @@
 - [x] 15 Measured benchmarks
 - [x] 16 Technical documentation
 - [x] 17 Interview preparation
-- [ ] 18 Seven-day learning guide
+- [x] 18 Seven-day learning guide
 - [ ] 19 Final QA and CI
