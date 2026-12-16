@@ -1,7 +1,7 @@
 # RouteWise
 
 - [x] 0 Project setup
-- [ ] 1 Adjacency list
+- [x] 1 Adjacency list
 - [ ] 2 Demo network and OSM importer
 - [ ] 3 Dijkstra
 - [ ] 4 A-star
