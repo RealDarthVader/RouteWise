@@ -4,7 +4,7 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import history
@@ -50,7 +50,7 @@ def network_api(graph, data):
 
     @api.get("/api/graph")
     def network():
-        return data
+        return {**data, "hosted": True} if history.hosted else data
 
     @api.get("/api/locations")
     @api.get("/api/locations/search")
@@ -111,8 +111,24 @@ app.include_router(network_api(graph, data))
 app.include_router(
     network_api(*load(DATA / "thapar.json")), prefix="/thapar", tags=["Thapar Campus"]
 )
-app.mount(
-    "/",
-    StaticFiles(directory=Path(__file__).parents[1] / "frontend", html=True),
-    name="web",
-)
+web = Path(__file__).parents[1] / "frontend"
+if history.hosted:
+    # Only ship the app assets. Local smoke tests and the original diagram stay offline.
+    @app.get("/", include_in_schema=False)
+    def home():
+        return FileResponse(web / "index.html")
+
+    @app.get("/src/{filename}", include_in_schema=False)
+    def asset(filename: str):
+        if filename not in {
+            "main.js",
+            "ui.js",
+            "lab.js",
+            "map.js",
+            "planner.js",
+            "style.css",
+        }:
+            raise HTTPException(404)
+        return FileResponse(web / "src" / filename)
+else:
+    app.mount("/", StaticFiles(directory=web, html=True), name="web")

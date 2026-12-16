@@ -144,7 +144,7 @@ export async function history(g,go){
     return
   }
   if(!panel.querySelector("h1")?.textContent.includes("history"))return
-  panel.innerHTML="<h1>Route history</h1><div class='stack'>"+(rows.map(r=>`<section class="card spread">
+  panel.innerHTML="<h1>Route history</h1>"+(g.hosted?"<p>Your 50 most recent routes are linked to this browser. Clearing cookies removes access.</p>":"")+"<div class='stack'>"+(rows.map(r=>`<section class="card spread">
   <div><h2>${esc(r.route_name)}</h2><small>${new Date(r.created_at).toLocaleString()} · ${r.result.stop_count} stops · ${metres(r.result.final.distance_m)} · ${r.result.algorithm}</small></div>
   <div class="row"><button data-open="${r.id}" ${r.dataset_id===g.id?"":"disabled"}>${r.dataset_id===g.id?"Open route":"Different network"}</button><button data-export="${r.id}">Export CSV</button><button data-delete="${r.id}">Delete</button></div></section>`).join("")||"<p>No saved routes yet. Calculate and save a trip in the planner.</p>")+"</div>"
   panel.querySelector(".stack").onclick=async e=>{

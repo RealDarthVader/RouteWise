@@ -10,3 +10,6 @@ cache/
 *.log
 backend/data/osm.json
 .smoke*
+.vercel/
+.env.*
+!.env.example

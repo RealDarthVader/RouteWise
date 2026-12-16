@@ -1,0 +1,11 @@
+.venv/
+*.db*
+.smoke*
+.env*
+frontend/src/thapar.png
+frontend/smoke.html
+frontend/dist/
+frontend/node_modules/
+backend/tests/
+benchmarks/
+docs/

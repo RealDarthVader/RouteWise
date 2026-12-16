@@ -5,9 +5,19 @@ export function roadMap(g,state,choose,block){
   const diagram=g.diagram
   const first=diagram?{x:0,y:0}:g.nodes[0]
   // Keep the supplied screenshot intact. Rotate only the displayed viewport.
-  const background=diagram?`<svg width="${1280*diagram.scale}" height="${720*diagram.scale}" viewBox="0 0 1280 720" overflow="hidden">
+  const background=diagram&&!g.hosted?`<svg width="${1280*diagram.scale}" height="${720*diagram.scale}" viewBox="0 0 1280 720" overflow="hidden">
     <image href="./src/thapar.png" width="720" height="1584" transform="translate(-122 720) rotate(-90)"/>
   </svg>`:""
+  // Selected labels on the public road schematic, with offsets in SVG units.
+  const landmarks={
+    main_gate:[0,44,"Main Entrance"],auditorium:[0,-46,"Auditorium"],
+    tslas_gate:[0,48,"TSLAS Gate"],poly_gate:[40,-37,"Polytechnic Gate"],
+    hostel_d:[0,45,"Hostel D"],hostel_a:[0,45,"Hostel A"],
+    hostel_j:[0,-45,"Hostel J"],hostel_k:[-30,-45,"Hostel K"],
+    library:[0,49,"Library"],sports_complex:[-130,0,"Sports Complex"],
+    track:[0,55,"Track"],oat:[0,45,"OAT"],health_centre:[30,-53,"Health Centre"],
+    central_park:[105,0,"Central Park"],canteen:[-80,12,"Canteen"],
+  }
   const dx=g.geographic?111195*Math.cos(first.y*Math.PI/180):1
   const dy=g.geographic?-111195:1
   const project=([x,y])=>[(x-first.x)*dx,(y-first.y)*dy]
@@ -25,7 +35,7 @@ export function roadMap(g,state,choose,block){
     <div class="row"><button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button><button id="fit">Fit route</button><button id="home">Full map</button></div></div>
     ${diagram?'<div class="estimate">Approximate distances · Main Entrance to Main Auditorium ≈ 300 m</div>':""}
     <svg id="canvas" aria-label="Interactive road map"></svg>
-    ${diagram?'<div id="landmark">Select a building or road marker. Stops use the nearest mapped access point.</div>':""}
+    ${diagram?'<div id="landmark">Select a road marker or use search to find a campus building.</div>':""}
     <small>${g.geographic?'<a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · ':''}Drag to pan · Scroll to zoom · Hover for details</small>`
   const svg=$("canvas")
   svg.classList.toggle("campus",!!diagram)
@@ -51,7 +61,7 @@ export function roadMap(g,state,choose,block){
   svg.onpointermove=e=>{
     if(diagram && !e.buttons){
       const title=e.target.closest("[data-place],[data-road]")?.querySelector("title")
-      $("landmark").textContent=title?.textContent||"Select a building or road marker. Stops use the nearest mapped access point."
+      $("landmark").textContent=title?.textContent||"Select a road marker or use search to find a campus building."
     }
     if(!drag||!e.buttons)return
     const [x,y,[a,b,w,h]]=drag
@@ -86,17 +96,18 @@ export function roadMap(g,state,choose,block){
       const [x,y]=coords[n.id],i=state.stops.indexOf(n.id),start=n.id===state.start
       const pin=start||i>=0,place=n.category==="place"
       const color=state.colors?.[n.id]||(start?"#075e52":pin?"#245ae5":place?"#419485":"#b4c2ce")
-      const label=place&&!diagram?`<text y="${pin?51:35}" class="place">${esc(n.name)}</text>`:""
+      const mark=diagram&&g.hosted&&landmarks[n.id]
+      const label=mark?`<text x="${mark[0]}" y="${mark[1]}" class="place">${mark[2]}</text>`:place&&!diagram?`<text y="${pin?51:35}" class="place">${esc(n.name)}</text>`:""
       const radius=diagram?(pin?17:state.colors?9:place?7:3):(pin?23:state.colors?13:place?13:7)
       const item=`<g data-place="${esc(n.id)}" transform="translate(${x} ${y})"><title>${esc(n.name)}</title><circle r="${radius}" fill="${color}" stroke="white" stroke-width="3"/>${pin?`<text y="8" fill="white" font-size="${diagram?20:24}">${start?"S":i+1}</text>`:""}${label}</g>`
       ;(pin?markers:dots).push(item)
     }
-    const targets=diagram?Object.entries(diagram.targets).map(([id,[x,y]])=>
+    const targets=background?Object.entries(diagram.targets).map(([id,[x,y]])=>
       `<circle class="building" data-place="${esc(id)}" cx="${x}" cy="${y}" r="31" fill="transparent"><title>${esc(g.labels[id])}</title></circle>`
     ).join(""):""
     svg.innerHTML=`<g pointer-events="none">${background}
-      ${diagram?route(state.path,"white",14):roads.map(e=>line(e,"#d0ddd9",19)).join("")}
-      ${diagram?"":roads.map(e=>line(e,"#fff",14)).join("")}
+      ${background?route(state.path,"white",14):roads.map(e=>line(e,"#d0ddd9",19)).join("")}
+      ${background?"":roads.map(e=>line(e,"#fff",14)).join("")}
       ${route(state.original,"#8996ab",13)}${route(state.path,state.colors?"#16a34a":"#2863ef",9)}
       ${route(state.blocked_edges,"#dc3434",12)}
       </g>${roads.map(e=>`<polyline points="${e.points.join(" ")}" data-road="${esc(e.id)}" fill="none" stroke="transparent" stroke-width="23"><title>${esc(e.name)} · ${esc(e.id)} · ${e.distance_m.toFixed(1)} m ${e.oneway?"→ "+esc(g.labels[e.target]):"↔"}</title></polyline>`).join("")}

@@ -17,7 +17,7 @@ flowchart LR
     API <-->|SQLAlchemy| DB[("SQLite route history")]
 ```
 
-The browser handles map interaction and displays results. FastAPI serves the frontend, validates requests and runs the routing algorithms. SQLite stores saved trips, including their inputs, road closures and calculated paths.
+The browser handles map interaction and displays results. FastAPI serves the frontend, validates requests and runs the routing algorithms. SQLite stores local trips. The hosted version uses Neon PostgreSQL for saved trips, including their inputs, road closures and calculated paths.
 
 When you select **Optimize route**, the backend takes three steps.
 
@@ -50,7 +50,7 @@ Reordering the four deliveries saves **1.51 km (36.8%)** on this map. The final 
 | **Route Planner** | Search or click locations, reorder stops, set an average speed, close roads and compare the original and selected routes. |
 | **Algorithm Comparison** | Compare BFS, Dijkstra and A* on the same trip by distance, hops, nodes visited and runtime. Compare delivery orders separately. |
 | **Algorithm Visualizer** | Play, pause or step through a search. Watch the frontier, visited nodes and final path change with each step. |
-| **Route History** | Save a trip locally, reopen it on the matching network, recalculate it or export its legs as CSV. |
+| **Route History** | Save a trip, reopen it on the matching network, recalculate it or export its legs as CSV. |
 
 To try a detour, route from **Main Entrance** to **Main Auditorium**. Select **Close roads**, click the segment between the parking and auditorium turns, then recalculate. The estimated distance increases from 300 m to about 373 m.
 
@@ -92,6 +92,10 @@ python3 -m venv .venv
 ```
 
 Open the [route planner](http://127.0.0.1:8000/) or [interactive API documentation](http://127.0.0.1:8000/docs). SQLite creates `routewise.db` on first startup. Stop the server with Ctrl+C.
+
+## Hosting on Vercel
+
+The [deployment guide](docs/DEPLOYMENT.md) covers GitHub integration and Neon PostgreSQL. The hosted app renders an SVG schematic from the campus graph. The original campus artwork and local SQLite files are excluded from deployment.
 
 ## Road networks
 
@@ -167,4 +171,4 @@ Run `python -m backend.scripts.benchmark` to regenerate the benchmark report and
 
 ## Scope and limitations
 
-RouteWise models one vehicle and up to ten distinct deliveries. Moving time assumes constant speed and excludes traffic, parking and unloading. History is local and shared by anyone using the same server. The campus map is intended for routing experiments. See [limitations](docs/LIMITATIONS.md) for details on graph coverage, access and scaling.
+RouteWise models one vehicle and up to ten distinct deliveries. Moving time assumes constant speed and excludes traffic, parking and unloading. Local SQLite history is shared by anyone using the same server. Hosted history is linked to a browser cookie. The campus map is intended for routing experiments. See [limitations](docs/LIMITATIONS.md) for details on graph coverage, access and scaling.

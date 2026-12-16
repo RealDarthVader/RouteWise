@@ -32,3 +32,6 @@ Campus checks covered all 103 vertices from Main Entrance, detours, API comparis
 - The four-stop browser test passed twice, including CSV blob contents and 375 px planner width. Direct map selection was checked separately.
 - The native JavaScript, CSS and SVG frontend replaces the requested package-based UI under the no-install instruction. Phase 0 startup and browser integration were verified during later integration work.
 - Optional importer conversion passed on a local fixture. Live OSMnx download, fresh dependency installation and hosted GitHub Actions were not run. No deployment or push.
+
+- [x] 25 Add PostgreSQL support and isolate visitor history
+- [x] 26 Prepare Vercel entry point, public schematic and deployment guide
