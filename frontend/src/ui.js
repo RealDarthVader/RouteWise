@@ -10,7 +10,8 @@ export function message(text="") {
 }
 export async function api(path,body,method=body?"POST":"GET"){
   const base=location.port==="5173"?"http://127.0.0.1:8000":""
-  const r=await fetch(base+"/api/"+path,{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
+  const campus=new URLSearchParams(location.search).get("map")!=="demo"
+  const r=await fetch(base+(campus?"/thapar":"")+"/api/"+path,{method,headers:{"Content-Type":"application/json"},body:JSON.stringify(body)})
   if(!r.ok) throw Error((await r.json()).detail || "Request failed")
   if(r.headers.get("Content-Type").includes("csv")){
     const a=document.createElement("a")

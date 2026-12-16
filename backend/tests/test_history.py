@@ -44,3 +44,27 @@ def test_network(db):
 def test_export(db):
     assert "'=3" in db.post(url + "/export", json={**body, "route_name": "=3"}).text
     assert db.get(url).json() == []
+
+
+def test_campus_api_and_history(db):
+    prefix = "/thapar/api"
+    campus = db.get(prefix + "/graph").json()
+    demo = db.get("/api/graph").json()
+    assert campus["id"] != demo["id"]
+    assert db.get("/src/thapar.png").headers["content-type"] == "image/png"
+    settings = dict(
+        start="main_gate", stops=["hostel_d", "library", "sports_complex", "tslas_gate"]
+    )
+    pair = dict(start="main_gate", destination="auditorium")
+    results = db.post(prefix + "/routes/compare", json=pair).json()
+    assert results["astar"]["distance_m"] == pytest.approx(300)
+    assert db.post(prefix + "/routes/visualize", json=pair).json()["events"]
+    plan = db.post(prefix + "/routes/optimize", json=settings).json()
+    assert plan["distance_saved_m"] > 0
+    assert db.post("/api/routes/optimize", json=settings).status_code == 422
+    payload = dict(request=settings, route_name="Hostel run", dataset_id=campus["id"])
+    assert db.post("/api/history", json=payload).status_code == 409
+    saved = db.post(prefix + "/history", json=payload)
+    assert saved.status_code == 201
+    assert saved.json()["result"]["final"] == plan["final"]
+    assert "hostel_d" in db.get(prefix + "/history/1/export").text

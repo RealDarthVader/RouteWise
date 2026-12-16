@@ -3,7 +3,7 @@ import { roadMap } from "./map.js"
 import { trip } from "./planner.js"
 
 export function lab(g,visual=false){
-  const s={start:g.nodes[0].id,stops:[g.nodes[2]?.id||g.nodes.at(-1).id],blocked_edges:[...trip.input.blocked_edges]}
+  const s={start:g.nodes[0].id,stops:[g.diagram?"library":g.nodes[2]?.id||g.nodes.at(-1).id],blocked_edges:[...trip.input.blocked_edges]}
   $("view").innerHTML=`<div class="grid"><section class="card stack">
     <h1>${visual?"Algorithm visualizer":"Algorithm comparison"}</h1>
     <label>Start<select id="from">${options(g.labels,s.start)}</select></label>
@@ -14,7 +14,7 @@ export function lab(g,visual=false){
     <button class="primary" id="run">${visual?"Load steps":"Compare routes"}</button>
     <div id="controls"></div>
     <p>BFS minimizes hops. Dijkstra and A* minimize metres and should agree on distance. They may choose different equal-cost paths.</p>
-    ${g.geographic?"":"<p>Try Main Gate to Central Library. The one-hop bypass loops north, while two shorter roads cut straight across.</p>"}
+    ${g.diagram?"<p>Try Main Entrance to Main Auditorium, then close the road by parking to see the detour.</p>":g.geographic?"":"<p>Try Main Gate to Central Library. The one-hop bypass loops north, while two shorter roads cut straight across.</p>"}
     </section><div class="stack"><section class="card"><div id="map"></div><div id="key"></div></section>
     <section class="card" id="results"></section></div></div>`
   let version=0,timer,selectStart=true
@@ -60,6 +60,7 @@ export function lab(g,visual=false){
         const plan=trip.input
         const sample=plan.start&&plan.stops.length
           ? {start:plan.start,stops:plan.stops,return_to_start:plan.return_to_start,algorithm:plan.algorithm}
+          : g.diagram ? {start:"main_gate",stops:["hostel_d","library","sports_complex"]}
           : {start:g.nodes[0].id,stops:[...new Set([g.nodes.at(-1),g.nodes[2],g.nodes[5]].filter(n=>n&&n!==g.nodes[0]).map(n=>n.id))]}
         const [answers,multi]=await Promise.all([
           api("routes/compare",pair),

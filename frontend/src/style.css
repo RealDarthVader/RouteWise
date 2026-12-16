@@ -285,3 +285,35 @@ h3 {
   font-size: 13px;
   margin-top: 10px;
 }
+
+#dataset select {
+  color: var(--ink);
+  font-weight: 600;
+  margin: 0;
+}
+#canvas.campus {
+  height: auto;
+  aspect-ratio: 16/9;
+  background: #e6f0e4;
+  margin-bottom: 6px;
+}
+#canvas.campus [data-place]:hover circle,
+#canvas.campus .building:hover {
+  stroke: #046c5e;
+  stroke-width: 4;
+  fill: #50cdb75c;
+}
+#landmark {
+  color: #075e52;
+  font-weight: 600;
+  font-size: 14px;
+}
+.estimate {
+  font-size: 13px;
+  color: #6c5317;
+  margin-top: 8px;
+}
+@media (max-width: 600px) {
+  #canvas.campus {min-height: 260px}
+  #dataset select {font-size: 12px}
+}

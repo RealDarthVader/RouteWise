@@ -1,14 +1,14 @@
 from contextlib import asynccontextmanager
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Query
+from fastapi import APIRouter, FastAPI, HTTPException, Query
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from backend import history
-from backend.dataset import load
+from backend.dataset import DATA, load
 from backend.optimize import optimize
 from backend.schemas import Pair, PathResult, Plan, Search, Summary
 from backend.search import SEARCH
@@ -43,68 +43,73 @@ def health():
     return {"status": "ok", "application": "RouteWise"}
 
 
-@app.get("/api/graph")
-def network():
-    return data
+def network_api(graph, data):
+    """Bind each request to one network without changing global session state."""
+    api = APIRouter()
+
+    @api.get("/api/graph")
+    def network():
+        return data
+
+    @api.get("/api/locations")
+    @api.get("/api/locations/search")
+    def locations(q: str = ""):
+        return [n for n in graph.nodes.values() if q.casefold() in n.name.casefold()]
+
+    @api.get("/api/locations/nearest")
+    def nearest(
+        x: float = Query(allow_inf_nan=False), y: float = Query(allow_inf_nan=False)
+    ):
+        return graph.nearest(x, y)
+
+    def validate(request):
+        others = request.stops if isinstance(request, Plan) else [request.destination]
+        for node in [request.start, *others]:
+            if node not in graph.nodes:
+                raise HTTPException(422, f"Unknown location {node}")
+        if set(request.blocked_edges).difference(graph.edges):
+            raise HTTPException(422, "Unknown blocked road")
+
+    def run(request, trace=False):
+        validate(request)
+        if trace and len(graph.nodes) > 500:
+            raise HTTPException(422, "Use a network of up to 500 nodes for playback")
+        return SEARCH[request.algorithm](
+            graph, request.start, request.destination, set(request.blocked_edges), trace
+        )
+
+    @api.post("/api/routes/shortest")
+    def shortest(request: Search) -> PathResult:
+        return run(request)
+
+    @api.post("/api/routes/visualize")
+    def visualize(request: Search) -> PathResult:
+        return run(request, True)
+
+    @api.post("/api/routes/compare")
+    def compare(request: Pair) -> dict[str, PathResult]:
+        validate(request)
+        return {
+            key: fn(
+                graph, request.start, request.destination, set(request.blocked_edges)
+            )
+            for key, fn in SEARCH.items()
+        }
+
+    @api.post("/api/routes/optimize")
+    def plan(request: Plan) -> Summary:
+        validate(request)
+        return optimize(graph, **request.model_dump())
+
+    api.include_router(history.router(data["id"], plan))
+
+    return api
 
 
-@app.get("/api/locations")
-@app.get("/api/locations/search")
-def locations(q: str = ""):
-    return [n for n in graph.nodes.values() if q.casefold() in n.name.casefold()]
-
-
-@app.get("/api/locations/nearest")
-def nearest(
-    x: float = Query(allow_inf_nan=False), y: float = Query(allow_inf_nan=False)
-):
-    return graph.nearest(x, y)
-
-
-def validate(request):
-    others = request.stops if isinstance(request, Plan) else [request.destination]
-    for node in [request.start, *others]:
-        if node not in graph.nodes:
-            raise HTTPException(422, f"Unknown location {node}")
-    if set(request.blocked_edges).difference(graph.edges):
-        raise HTTPException(422, "Unknown blocked road")
-
-
-def run(request, trace=False):
-    validate(request)
-    if trace and len(graph.nodes) > 500:
-        raise HTTPException(422, "Use a network of up to 500 nodes for playback")
-    return SEARCH[request.algorithm](
-        graph, request.start, request.destination, set(request.blocked_edges), trace
-    )
-
-
-@app.post("/api/routes/shortest")
-def shortest(request: Search) -> PathResult:
-    return run(request)
-
-
-@app.post("/api/routes/visualize")
-def visualize(request: Search) -> PathResult:
-    return run(request, True)
-
-
-@app.post("/api/routes/compare")
-def compare(request: Pair) -> dict[str, PathResult]:
-    validate(request)
-    return {
-        key: fn(graph, request.start, request.destination, set(request.blocked_edges))
-        for key, fn in SEARCH.items()
-    }
-
-
-@app.post("/api/routes/optimize")
-def plan(request: Plan) -> Summary:
-    validate(request)
-    return optimize(graph, **request.model_dump())
-
-
-app.include_router(history.router(data["id"], plan))
+app.include_router(network_api(graph, data))
+app.include_router(
+    network_api(*load(DATA / "thapar.json")), prefix="/thapar", tags=["Thapar Campus"]
+)
 app.mount(
     "/",
     StaticFiles(directory=Path(__file__).parents[1] / "frontend", html=True),

@@ -1,4 +1,4 @@
-import { $, message, api } from "./ui.js"
+import { $, message, api, options } from "./ui.js"
 import { planner,history } from "./planner.js"
 import { lab } from "./lab.js"
 
@@ -12,7 +12,12 @@ const graph=await api("graph").catch(error=>{
   $("view").textContent="Start the RouteWise API and refresh to load the network."
   throw error
 })
-$("dataset").textContent=(graph.geographic?"":"Demo · ")+graph.name
+$("dataset").innerHTML = `<select aria-label="Choose network" id="network">
+  ${options({campus:"Thapar Campus",demo:"Demo / custom map"},graph.diagram?"campus":"demo")}
+</select>`
+$("network").onchange = e => {
+  location.search = "?map=" + e.target.value
+}
 graph.labels=Object.fromEntries([...graph.nodes].sort((a,b)=>b.category.localeCompare(a.category)).map(n=>[n.id,n.name]))
 let stop
 function go(i){
